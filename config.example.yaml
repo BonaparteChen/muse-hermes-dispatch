@@ -1,0 +1,23 @@
+# 安装参数模板（全部为虚构示例值；凭据只引用既有 SSH 配置，不写进本文件）
+ssh:
+  config_path: ~/.ssh/config        # 既有 SSH 配置，含主机别名与身份核验
+  host_alias: my-bot-host           # 非交互会话可达的别名
+remote:
+  python: 'C:\Path\To\python.exe'   # 执行端探针用解释器
+  shared_dir: 'C:\Path\To\shared\dispatch-link'  # 订单/回执/台账共享目录
+  ledger_writer: ledger-write.py    # 执行端既有写账器（参考实现不另造账）
+targets:
+  lead-bot:
+    home: 'C:\Path\To\hermes-home'
+    profile: null                   # null = home 根实例
+    port: 9000                      # 该目标 /api/status 端口；profile 共用同一安装时填该 home 的网关端口
+  worker-a:
+    home: 'C:\Path\To\hermes-home'
+    profile: worker-a
+    port: 9000
+timeouts:
+  pickup_min: 5
+  finish_min: 10
+watch:
+  interval_min: 5
+  registry_path: ./pipeline-expectations.json
